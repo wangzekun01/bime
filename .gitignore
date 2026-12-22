@@ -1,0 +1,11 @@
+/data/
+/results/
+/DATA.md
+/DATASETS.md
+.venv/
+__pycache__/
+*.py[cod]
+*.npz
+*.csv
+*.pth
+*.pt
