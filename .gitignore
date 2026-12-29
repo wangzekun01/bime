@@ -9,3 +9,5 @@ __pycache__/
 *.csv
 *.pth
 *.pt
+/models/
+/runs/

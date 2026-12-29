@@ -1,16 +1,15 @@
 # BiME
 
-Bilateral Maturity Evidence (BiME) for tomato ripeness assessment.
+Bilateral Maturity Evidence for tomato ripeness assessment.
 
-- [`bime/score.py`](bime/score.py) implements `score(matrix, coefficients)`, which computes unripe, semi-ripe and fully ripe scores from candidate features and fitted coefficients.
-- [`run.py`](run.py) runs the study's evaluation workflow. It requires local experiment files that are not included in this repository.
-
-Training code is not included.
-
-## Environment
-
-Python 3.12 (CPU)
+Use Python 3.10 with PyTorch and torchvision. A CUDA GPU is recommended for training.
 
 ```bash
 python -m pip install -r requirements.txt
+python train.py /path/to/laboro_tomato
+python run.py /path/to/image.jpg
 ```
+
+- [`train.py`](train.py) trains the detectors and both color classifiers on [LaboroTomato](https://github.com/laboroai/LaboroTomato). Point it to the directory containing `train/` and `annotations/train.json`.
+- [`run.py`](run.py) predicts fruit boxes and ripeness scores using the trained model in `models/fold0` by default.
+- [`bime/score.py`](bime/score.py) implements the three grade scores.

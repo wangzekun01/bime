@@ -1,5 +1,5 @@
-"""Evaluate the grade scores in Section 2.2 from retained candidates and frozen color models."""
-from paths import INPUTS as BASE
+"""BiME grade scores for retained candidates and fitted color models."""
+from pathlib import Path
 import csv
 import json
 import numpy as np
@@ -26,6 +26,9 @@ def score(matrix, coefficients):
     scores = np.column_stack([q*np.sqrt(g*(1-u)), q*(u*v), q*w])
     keep = (scores >= .001) | (scores.argmax(axis=1)[:, None] == np.arange(3))
     return scores, keep
+
+BASE = Path(__file__).resolve().parents[1] / "data" / "inputs"
+
 
 def read(name):
     with (BASE / name).open(encoding='utf-8-sig', newline='') as f:
